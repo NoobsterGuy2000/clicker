@@ -1,31 +1,110 @@
-.App {
+* {
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 75, 75, 0.12), transparent 30%),
+    #111116;
+  color: #fff;
+}
+
+.clicker {
+  width: min(92vw, 520px);
+  padding: 48px 24px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-.heart {
-  color: #ff0000;
-}
-
-.small {
+.eyebrow {
+  margin: 0 0 12px;
+  color: #ff5b5b;
   font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+}
+
+h1 {
+  margin: 0 0 38px;
+  font-size: clamp(2.1rem, 8vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+h1 span {
+  color: #ff4242;
+}
+
+.circle {
+  width: clamp(190px, 55vw, 280px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff6969 0%, #ee1f1f 62%, #ba1111 100%);
+  box-shadow:
+    0 18px 50px rgba(255, 32, 32, 0.28),
+    inset 0 4px 12px rgba(255, 255, 255, 0.32),
+    inset 0 -12px 24px rgba(125, 0, 0, 0.25);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(1.35rem, 5vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 8px rgba(120, 0, 0, 0.4);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.circle:hover {
+  filter: brightness(1.08);
+  transform: translateY(-4px);
+  box-shadow:
+    0 24px 60px rgba(255, 32, 32, 0.36),
+    inset 0 4px 12px rgba(255, 255, 255, 0.32),
+    inset 0 -12px 24px rgba(125, 0, 0, 0.25);
+}
+
+.circle:active {
+  transform: translateY(2px) scale(0.96);
+  box-shadow:
+    0 10px 30px rgba(255, 32, 32, 0.25),
+    inset 0 4px 14px rgba(120, 0, 0, 0.25);
+}
+
+.circle:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 8px;
+}
+
+.hint {
+  margin: 38px 0 0;
+  color: #aaaab4;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle {
+    transition: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .clicker {
+    padding: 32px 20px;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+  }
+
+  .hint {
+    margin-top: 30px;
+  }
 }
